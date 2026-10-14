@@ -29,6 +29,7 @@ public class Gotchas {
    */
   public void setName(String name) {
     // TODO: assign the parameter to the FIELD (hint: use `this`).
+    this.name = name;
     name = name;
   }
 
@@ -41,9 +42,17 @@ public class Gotchas {
    * @return a copy whose inner arrays are also copies (nothing shared with grid)
    */
   public static int[][] deepCopy(int[][] grid) {
-    // TODO: build a new outer array and copy EACH inner array too, so that
-    //       nothing is shared with `grid`.
-    return grid.clone();
+    int[][] g = new int[grid.length][];
+
+    for (int i = 0; i < grid.length; i++) {
+      g[i] = new int[grid[i].length];
+
+      for (int j = 0; j < grid[i].length; j++) {
+        g[i][j] = grid[i][j];
+      }
+    }
+
+    return g;
   }
 
   /**
@@ -58,6 +67,6 @@ public class Gotchas {
    */
   public static boolean sameValue(Integer a, Integer b) {
     // TODO: compare the VALUES, not the references.
-    return a == b;
+    return a.equals(b);
   }
 }
